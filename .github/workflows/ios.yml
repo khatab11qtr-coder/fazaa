@@ -1,0 +1,57 @@
+name: IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+permissions:
+  contents: write
+concurrency: ipa
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - run: brew install xcodegen
+      - name: Build IPA
+        run: |
+          set -euo pipefail
+          cd ios
+          xcodegen generate
+          xcodebuild -project Fazaa.xcodeproj -scheme Fazaa -configuration Release -sdk iphoneos \
+            -derivedDataPath ../build CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tail -40
+          cd ..
+          mkdir -p out/Payload
+          cp -R build/Build/Products/Release-iphoneos/Fazaa.app out/Payload/
+          (cd out && zip -qry Fazaa.ipa Payload && rm -r Payload)
+          ls -la out build/Build/Products/Release-iphoneos/Fazaa.app/web
+      - name: Try it on a simulated iPad
+        run: |
+          set -euo pipefail
+          # نسخة داخلية رقمها 0 عشان نجرب التحديث من GitHub فعلًا
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("web/manifest.json");m=json.loads(p.read_text());pathlib.Path("want").write_text(str(m["version"]));m["version"]=0;p.write_text(json.dumps(m))
+          PY
+          cd ios
+          xcodebuild -project Fazaa.xcodeproj -scheme Fazaa -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath ../build CODE_SIGNING_ALLOWED=NO build | tail -5
+          cd ..
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) for x in d[k] if 'iPad' in x['name'] and '11' in x['name']][-1])")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b >/dev/null
+          xcrun simctl install "$ID" build/Build/Products/Release-iphonesimulator/Fazaa.app
+          B=com.khatab11qtr.fazaa
+          status() { cat "$(xcrun simctl get_app_container "$ID" $B data)/Library/Application Support/fazaa/status.json" 2>/dev/null || true; }
+          xcrun simctl launch "$ID" $B
+          for i in $(seq 40); do sleep 3; S=$(status); echo "$S"; [[ "$S" == *"\"downloaded\":$(cat want)"* ]] && break; done
+          sleep 3; xcrun simctl io "$ID" screenshot out/first.png
+          xcrun simctl terminate "$ID" $B; xcrun simctl launch "$ID" $B; sleep 20
+          S=$(status); echo "after relaunch: $S"; xcrun simctl io "$ID" screenshot out/updated.png
+          [[ "$S" == *"\"running\":$(cat want)"* && "$S" == *'"ready":true'* ]]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fazaa, path: out }
+      - name: Release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "v1.0.${{ github.run_number }}" out/Fazaa.ipa --title "فزعة 1.0.${{ github.run_number }}" --notes "نزّل Fazaa.ipa وثبته بـ AltStore."
