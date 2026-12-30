@@ -1,12 +1,12 @@
 {
- "version": 1,
+ "version": 2,
  "minApp": 1,
  "files": {
   "amiri-quran.woff2": "8e38360ed9f75923227c7ee65393190b3f75470062c8b7ec1da50dd39417a207",
   "index.html": "2afc846be12a22dfd0032093c6da35bb6a10b08670839b2095d6081113541cac",
   "lalezar-ar.woff2": "acf9e43eaac51bd839a90a851ab9af1b4671b0c94a3919f7c1d375a558f48826",
   "lalezar-la.woff2": "d45c0a24ba9923b89fc08604cad3a1cfd3e4619ded3d6bbfb0c0442f3bbf8c52",
-  "questions.js": "aaa6447d53feb896abe3bbae850a4c97eebfd88f300051bcf17a4f9d19540f39",
+  "questions.js": "153acd31745294f8cf6a9dbee327596f866e33bd7f60eecbe72740794bffa1cc",
   "tajawal-ar-500.woff2": "de6c06aa9005fb3fc353c6ebf5838979299ba6f9e2af4d4fb48585a222faa45d",
   "tajawal-ar-700.woff2": "b85f61b28fc1fb4d0ca5239a893c4dfd649c0569761e061c2a0b5b3c8e44f39b",
   "tajawal-ar-800.woff2": "bbe8016791f1dfb0f21db2a273b7d8faaab13f299fa6b288502b6cc7ee2ffbf3",
