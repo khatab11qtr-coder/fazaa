@@ -1,14 +1,14 @@
 {
- "version": 4,
+ "version": 5,
  "minApp": 1,
  "files": {
   "amiri-quran.woff2": "8e38360ed9f75923227c7ee65393190b3f75470062c8b7ec1da50dd39417a207",
-  "index.html": "2cd61562ff1b892c19385f2d7539b7f659e7ce97a953c82e45e539b17f77172d",
+  "index.html": "e4d74b42e1fe83f4e1df86c34eeb78cb35b271aa5df4d57e563979d8dfbceca9",
   "lalezar-ar.woff2": "acf9e43eaac51bd839a90a851ab9af1b4671b0c94a3919f7c1d375a558f48826",
   "lalezar-la.woff2": "d45c0a24ba9923b89fc08604cad3a1cfd3e4619ded3d6bbfb0c0442f3bbf8c52",
   "pack-img.js": "fc4125f1be7dd2515dd66d2e8130fc7a9db3fe40cd0b63e91e57ea72ac8c6fd5",
   "pack-snd.js": "174e7deec789e914981108e1db0cfc6c8ef492055a85a32451f001b84838bd7c",
-  "questions.js": "8b2ce3bf5a44d4cc332aaced25e6788e386c0558f5e5bc819519bddb1bb76442",
+  "questions.js": "0bea7b3af15bf98790a5a110f0ccffc9fb0ef6bd1c592ede16503ae9fcc2038f",
   "tajawal-ar-500.woff2": "de6c06aa9005fb3fc353c6ebf5838979299ba6f9e2af4d4fb48585a222faa45d",
   "tajawal-ar-700.woff2": "b85f61b28fc1fb4d0ca5239a893c4dfd649c0569761e061c2a0b5b3c8e44f39b",
   "tajawal-ar-800.woff2": "bbe8016791f1dfb0f21db2a273b7d8faaab13f299fa6b288502b6cc7ee2ffbf3",

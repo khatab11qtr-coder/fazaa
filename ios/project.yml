@@ -27,6 +27,9 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.trivia-games
         ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: عشان تصوّر صورة وتحطها في سؤالك.
+        NSMicrophoneUsageDescription: عشان تسجل مقطع وتحطه في سؤالك.
+        NSPhotoLibraryUsageDescription: عشان تختار صورة وتحطها في سؤالك.
         UILaunchScreen: { UIColorName: Maroon }
         UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]

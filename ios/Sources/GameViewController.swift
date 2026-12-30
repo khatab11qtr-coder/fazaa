@@ -53,7 +53,7 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
     private func keeper() -> String {
         let json = (try? JSONEncoder().encode(saved)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
         return """
-        (()=>{const s=\(json);try{for(const k in s)if(localStorage.getItem(k)===null)localStorage.setItem(k,s[k])}catch{}
+        window.fazaaApp=2;(()=>{const s=\(json);try{for(const k in s)if(localStorage.getItem(k)===null)localStorage.setItem(k,s[k])}catch{}
         const set=Storage.prototype.setItem;
         Storage.prototype.setItem=function(k,v){set.call(this,k,v);
         if(String(k).startsWith('fazaa-'))webkit.messageHandlers.fazaa.postMessage({save:[String(k),String(v)]})}})()
