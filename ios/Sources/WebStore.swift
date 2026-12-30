@@ -60,8 +60,12 @@ final class WebStore {
             try FileManager.default.createDirectory(at: temp, withIntermediateDirectories: true)
             for (name, hash) in next.files {
                 guard name == (name as NSString).lastPathComponent, !name.hasPrefix(".") else { return nil }
-                let file = try await fetch(name)
-                guard SHA256.hash(data: file).map({ String(format: "%02x", $0) }).joined() == hash else { return nil }
+                // الملف اللي ما تغير ناخذه من الجهاز، وننزل الجديد بس
+                var file = [downloaded, bundled].lazy
+                    .compactMap { try? Data(contentsOf: $0.appendingPathComponent(name)) }
+                    .first { self.digest($0) == hash }
+                if file == nil { file = try await fetch(name) }
+                guard let file, digest(file) == hash else { return nil }
                 try file.write(to: temp.appendingPathComponent(name))
             }
             try data.write(to: temp.appendingPathComponent("manifest.json"))
@@ -74,6 +78,10 @@ final class WebStore {
         } catch {
             return nil
         }
+    }
+
+    private func digest(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
     private func fetch(_ name: String) async throws -> Data {
