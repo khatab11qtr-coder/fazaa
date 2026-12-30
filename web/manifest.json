@@ -1,9 +1,9 @@
 {
- "version": 5,
+ "version": 6,
  "minApp": 1,
  "files": {
   "amiri-quran.woff2": "8e38360ed9f75923227c7ee65393190b3f75470062c8b7ec1da50dd39417a207",
-  "index.html": "e4d74b42e1fe83f4e1df86c34eeb78cb35b271aa5df4d57e563979d8dfbceca9",
+  "index.html": "68bfa03699e6e795adf7e0e983b178306ab1e60c212e33dde5e9bc026982992f",
   "lalezar-ar.woff2": "acf9e43eaac51bd839a90a851ab9af1b4671b0c94a3919f7c1d375a558f48826",
   "lalezar-la.woff2": "d45c0a24ba9923b89fc08604cad3a1cfd3e4619ded3d6bbfb0c0442f3bbf8c52",
   "pack-img.js": "fc4125f1be7dd2515dd66d2e8130fc7a9db3fe40cd0b63e91e57ea72ac8c6fd5",
